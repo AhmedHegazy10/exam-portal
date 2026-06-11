@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamPro — Register</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-card { max-width: 520px; }
+
+    .strength-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border);
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .strength-label {
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+      margin-top: 4px;
+    }
+
+    .terms-note {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .terms-note::before {
+      content: '🔒';
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+
+  <div class="auth-wrapper">
+    <div class="auth-card glass animate-in">
+
+      <div class="auth-logo">
+        <div class="logo-icon">📋</div>
+        <div class="logo-text">Exam<span>Pro</span></div>
+      </div>
+
+      <h1 class="auth-heading animate-up">Create account</h1>
+      <p class="auth-sub animate-up delay-1">Register to access your personalised exam experience</p>
+
+      <form id="registerForm" class="auth-form" novalidate>
+
+        <div class="form-row">
+          <div class="field-group animate-up delay-1">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" class="field-input" placeholder="Ahmed" autocomplete="given-name"/>
+            <span id="firstNameError" class="field-error"></span>
+          </div>
+          <div class="field-group animate-up delay-1">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" class="field-input" placeholder="Hassan" autocomplete="family-name"/>
+            <span id="lastNameError" class="field-error"></span>
+          </div>
+        </div>
+
+        <div class="field-group animate-up delay-2">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="field-input" placeholder="you@example.com" autocomplete="email"/>
+          <span id="emailError" class="field-error"></span>
+        </div>
+
+        <div class="field-group animate-up delay-3">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="field-input" placeholder="Min. 8 characters" autocomplete="new-password"/>
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <div class="strength-label" id="strengthLabel"></div>
+          <span id="passwordError" class="field-error"></span>
+        </div>
+
+        <div class="field-group animate-up delay-4">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" class="field-input" placeholder="Re-enter your password" autocomplete="new-password"/>
+          <span id="confirmPasswordError" class="field-error"></span>
+        </div>
+
+        <div class="terms-note animate-up delay-4">
+          Your data is stored locally on this device. No information is sent to any server.
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full animate-up delay-5">
+          Create Account
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+      </form>
+
+      <p class="auth-footer animate-up delay-5">
+        Already have an account? <a href="index.html">Sign in</a>
+      </p>
+
+    </div>
+  </div>
+
+  <script>
+    /* Password strength indicator */
+    const pwInput = document.getElementById('password');
+    const fill = document.getElementById('strengthFill');
+    const label = document.getElementById('strengthLabel');
+
+    const levels = [
+      { min: 0,  max: 3,  pct: '20%',  color: '#f87171', text: 'Very weak' },
+      { min: 4,  max: 5,  pct: '40%',  color: '#fbbf24', text: 'Weak' },
+      { min: 6,  max: 7,  pct: '65%',  color: '#f59e0b', text: 'Fair' },
+      { min: 8,  max: 11, pct: '80%',  color: '#34d399', text: 'Good' },
+      { min: 12, max: 99, pct: '100%', color: '#10b981', text: 'Strong 🔐' },
+    ];
+
+    pwInput.addEventListener('input', () => {
+      const len = pwInput.value.length;
+      if (!len) { fill.style.width = '0'; label.textContent = ''; return; }
+      const lvl = levels.find(l => len >= l.min && len <= l.max) || levels[levels.length-1];
+      fill.style.width = lvl.pct;
+      fill.style.background = lvl.color;
+      label.textContent = lvl.text;
+      label.style.color = lvl.color;
+    });
+  </script>
+  <script src="register.js"></script>
+</body>
+</html>

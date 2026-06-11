@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamPro — Time's Up</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .result-wrapper {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .timeout-card {
+      width: 100%; max-width: 480px;
+      padding: 52px 44px;
+      text-align: center;
+      animation: scaleIn 0.6s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    /* Animated clock */
+    .clock-wrap {
+      width: 120px; height: 120px;
+      margin: 0 auto 32px;
+      background: rgba(248,113,113,0.1);
+      border: 1px solid rgba(248,113,113,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      animation: shakeAll 0.6s ease 0.5s 3;
+      box-shadow: 0 0 60px rgba(248,113,113,0.15);
+    }
+
+    @keyframes shakeAll {
+      0%, 100% { transform: rotate(0deg); }
+      20%       { transform: rotate(-12deg); }
+      40%       { transform: rotate(12deg); }
+      60%       { transform: rotate(-8deg); }
+      80%       { transform: rotate(8deg); }
+    }
+
+    .timeout-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(248,113,113,0.1);
+      border: 1px solid rgba(248,113,113,0.25);
+      color: var(--danger);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 99px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .timeout-greeting {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .timeout-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .timeout-msg {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+    }
+    .timeout-msg strong { color: var(--text); }
+
+    /* Countdown to redirect */
+    .redirect-note {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      margin-top: 14px;
+    }
+    .redirect-note span { color: var(--primary); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" style="--c1: rgba(248,113,113,0.2); --c2: rgba(251,191,36,0.08);">
+    <style>
+      .bg-mesh::before { background: radial-gradient(circle, rgba(248,113,113,0.15), transparent 70%); }
+      .bg-mesh::after  { background: radial-gradient(circle, rgba(251,191,36,0.08), transparent 70%); }
+    </style>
+  </div>
+
+  <div class="result-wrapper">
+    <div class="timeout-card glass">
+
+      <div class="clock-wrap animate-up">⏰</div>
+
+      <div class="timeout-badge animate-up delay-1">⚡ Time Expired</div>
+
+      <p class="timeout-greeting animate-up delay-2">Sorry,</p>
+      <h1 class="timeout-name animate-up delay-2" id="studentName">Student</h1>
+
+      <div class="timeout-msg animate-up delay-3">
+        Your <strong>30-minute</strong> exam window has expired.<br>
+        Your progress has not been saved. Please contact your instructor to arrange a new attempt.
+      </div>
+
+      <a href="index.html" class="btn btn-primary btn-full animate-up delay-4">
+        Back to Login
+      </a>
+
+      <p class="redirect-note animate-up delay-5">
+        Auto-redirecting in <span id="countdownSec">10</span>s
+      </p>
+
+    </div>
+  </div>
+
+  <script>
+    const users            = JSON.parse(localStorage.getItem("users")) || [];
+    const currentUserEmail = localStorage.getItem("currentUser");
+    const currentUser      = users.find(u => u.email === currentUserEmail);
+
+    if (currentUser) {
+        document.getElementById("studentName").textContent =
+            currentUser.firstName + " " + currentUser.lastName;
+    }
+
+    /* Auto-redirect countdown */
+    let secs = 10;
+    const secEl = document.getElementById("countdownSec");
+    const countdown = setInterval(() => {
+        secs--;
+        secEl.textContent = secs;
+        if (secs <= 0) {
+            clearInterval(countdown);
+            window.location.href = "index.html";
+        }
+    }, 1000);
+  </script>
+</body>
+</html>
